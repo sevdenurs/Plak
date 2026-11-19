@@ -1,0 +1,37 @@
+name: Derle ve test et
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# En az yetki: sadece kodu okuyabilir
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      # Aksiyonlar sürüm etiketiyle değil commit SHA'sıyla sabitlenir (tedarik zinciri saldırılarına karşı)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Derle
+        run: ./build.sh --no-install
+
+      - name: İmza ve yetkileri denetle
+        run: |
+          APP=build/Release/Plak.app
+          codesign --verify --deep --strict "$APP"
+          for b in "$APP" "$APP/Contents/PlugIns/PlakWidget.appex"; do
+            codesign -dvv "$b" 2>&1 | grep -q "runtime" || { echo "::error::Hardened Runtime kapalı: $b"; exit 1; }
+            if codesign -d --entitlements - --xml "$b" 2>/dev/null | grep -q "get-task-allow"; then
+              echo "::error::get-task-allow yetkisi var: $b"; exit 1
+            fi
+          done
+
+      - name: Testler
+        run: ./Tests/run.sh

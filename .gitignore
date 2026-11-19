@@ -1,0 +1,45 @@
+# Derleme çıktıları
+build/
+DerivedData/
+*.dSYM/
+*.xcarchive
+.build/
+.swiftpm/
+
+# Yerel hazır uygulama (dağıtım GitHub Releases üzerinden yapılmalı, depoya ikili dosya koyma)
+Hazir/
+*.app/
+*.zip
+*.dmg
+*.pkg
+
+# Xcode kullanıcı dosyaları
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Editör ve araç ayarları
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# Gizli bilgiler: imza sertifikaları, anahtarlar, noter onayı (notarization) bilgileri
+.env
+.env.*
+.netrc
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+AuthKey_*.p8
+notarytool*.json
+
+# Günlükler
+*.log

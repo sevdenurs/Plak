@@ -1,0 +1,422 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5C0000000000000000000030 /* PlakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000010 /* PlakApp.swift */; };
+		5C0000000000000000000031 /* PlayerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000011 /* PlayerBridge.swift */; };
+		5C0000000000000000000032 /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000012 /* MenuContentView.swift */; };
+		5C0000000000000000000033 /* NowPlayingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000019 /* NowPlayingState.swift */; };
+		5C0000000000000000000034 /* PlakWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000015 /* PlakWidget.swift */; };
+		5C0000000000000000000035 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000016 /* WidgetIntents.swift */; };
+		5C0000000000000000000036 /* NowPlayingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000019 /* NowPlayingState.swift */; };
+		5C0000000000000000000037 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001A /* AppIcon.icns */; };
+		5C0000000000000000000038 /* PlakWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000021 /* PlakWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5C0000000000000000000039 /* MusicSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001B /* MusicSources.swift */; };
+		5C000000000000000000003A /* YouTubeMusicSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001C /* YouTubeMusicSource.swift */; };
+		5C000000000000000000003B /* ArtworkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001D /* ArtworkStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5C0000000000000000000060 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5C0000000000000000000041;
+			remoteInfo = PlakWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5C0000000000000000000053 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5C0000000000000000000038 /* PlakWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5C0000000000000000000010 /* PlakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlakApp.swift; sourceTree = "<group>"; };
+		5C0000000000000000000011 /* PlayerBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBridge.swift; sourceTree = "<group>"; };
+		5C0000000000000000000012 /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
+		5C0000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5C0000000000000000000014 /* Plak.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Plak.entitlements; sourceTree = "<group>"; };
+		5C0000000000000000000015 /* PlakWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlakWidget.swift; sourceTree = "<group>"; };
+		5C0000000000000000000016 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
+		5C0000000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5C0000000000000000000018 /* PlakWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlakWidget.entitlements; sourceTree = "<group>"; };
+		5C0000000000000000000019 /* NowPlayingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingState.swift; sourceTree = "<group>"; };
+		5C000000000000000000001A /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		5C0000000000000000000020 /* Plak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Plak.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C0000000000000000000021 /* PlakWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PlakWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C000000000000000000001B /* MusicSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicSources.swift; sourceTree = "<group>"; };
+		5C000000000000000000001C /* YouTubeMusicSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeMusicSource.swift; sourceTree = "<group>"; };
+		5C000000000000000000001D /* ArtworkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkStore.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5C0000000000000000000051 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C0000000000000000000055 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5C0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000003 /* App */,
+				5C0000000000000000000004 /* Widget */,
+				5C0000000000000000000005 /* Shared */,
+				5C0000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000010 /* PlakApp.swift */,
+				5C0000000000000000000011 /* PlayerBridge.swift */,
+				5C0000000000000000000012 /* MenuContentView.swift */,
+				5C000000000000000000001B /* MusicSources.swift */,
+				5C000000000000000000001C /* YouTubeMusicSource.swift */,
+				5C000000000000000000001D /* ArtworkStore.swift */,
+				5C000000000000000000001A /* AppIcon.icns */,
+				5C0000000000000000000013 /* Info.plist */,
+				5C0000000000000000000014 /* Plak.entitlements */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000004 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000015 /* PlakWidget.swift */,
+				5C0000000000000000000016 /* WidgetIntents.swift */,
+				5C0000000000000000000017 /* Info.plist */,
+				5C0000000000000000000018 /* PlakWidget.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000005 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000019 /* NowPlayingState.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000020 /* Plak.app */,
+				5C0000000000000000000021 /* PlakWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5C0000000000000000000040 /* Plak */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C0000000000000000000071 /* Build configuration list for PBXNativeTarget "Plak" */;
+			buildPhases = (
+				5C0000000000000000000050 /* Sources */,
+				5C0000000000000000000051 /* Frameworks */,
+				5C0000000000000000000052 /* Resources */,
+				5C0000000000000000000053 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5C0000000000000000000061 /* PBXTargetDependency */,
+			);
+			name = Plak;
+			productName = Plak;
+			productReference = 5C0000000000000000000020 /* Plak.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5C0000000000000000000041 /* PlakWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C0000000000000000000072 /* Build configuration list for PBXNativeTarget "PlakWidget" */;
+			buildPhases = (
+				5C0000000000000000000054 /* Sources */,
+				5C0000000000000000000055 /* Frameworks */,
+				5C0000000000000000000056 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PlakWidget;
+			productName = PlakWidget;
+			productReference = 5C0000000000000000000021 /* PlakWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5C0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5C0000000000000000000040 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					5C0000000000000000000041 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 5C0000000000000000000070 /* Build configuration list for PBXProject "Plak" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				tr,
+				en,
+				Base,
+			);
+			mainGroup = 5C0000000000000000000002;
+			productRefGroup = 5C0000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5C0000000000000000000040 /* Plak */,
+				5C0000000000000000000041 /* PlakWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5C0000000000000000000052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C0000000000000000000037 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C0000000000000000000056 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5C0000000000000000000050 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C0000000000000000000030 /* PlakApp.swift in Sources */,
+				5C0000000000000000000031 /* PlayerBridge.swift in Sources */,
+				5C0000000000000000000032 /* MenuContentView.swift in Sources */,
+				5C0000000000000000000039 /* MusicSources.swift in Sources */,
+				5C000000000000000000003A /* YouTubeMusicSource.swift in Sources */,
+				5C000000000000000000003B /* ArtworkStore.swift in Sources */,
+				5C0000000000000000000033 /* NowPlayingState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C0000000000000000000054 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C0000000000000000000034 /* PlakWidget.swift in Sources */,
+				5C0000000000000000000035 /* WidgetIntents.swift in Sources */,
+				5C0000000000000000000036 /* NowPlayingState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5C0000000000000000000061 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5C0000000000000000000041 /* PlakWidget */;
+			targetProxy = 5C0000000000000000000060 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5C0000000000000000000080 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5C0000000000000000000081 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5C0000000000000000000082 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/Plak.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.plak.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		5C0000000000000000000083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/Plak.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.plak.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		5C0000000000000000000084 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/PlakWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.plak.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		5C0000000000000000000085 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/PlakWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.plak.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5C0000000000000000000070 /* Build configuration list for PBXProject "Plak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C0000000000000000000080 /* Debug */,
+				5C0000000000000000000081 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C0000000000000000000071 /* Build configuration list for PBXNativeTarget "Plak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C0000000000000000000082 /* Debug */,
+				5C0000000000000000000083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C0000000000000000000072 /* Build configuration list for PBXNativeTarget "PlakWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C0000000000000000000084 /* Debug */,
+				5C0000000000000000000085 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5C0000000000000000000001 /* Project object */;
+}
