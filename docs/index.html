@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plak — macOS müzik widget'ı</title>
+<meta name="description" content="Spotify, Apple Music ve YouTube Music'te çalan şarkıyı macOS masaüstünde gösteren ücretsiz, açık kaynak widget.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --fg: #1b1a18;
+    --muted: #6b665e;
+    --card: #ffffff;
+    --line: #e6e0d6;
+    --accent: #e8553d;
+    --accent-fg: #ffffff;
+    --code: #efe9df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121110;
+      --fg: #f3efe8;
+      --muted: #a39d93;
+      --card: #1c1a18;
+      --line: #2e2b27;
+      --accent: #ff6a50;
+      --accent-fg: #1a0d09;
+      --code: #24211e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  header nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 18px; }
+  header nav a:hover { color: var(--fg); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 30em; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--accent-fg);
+    font-weight: 600; font-size: 17px; text-decoration: none;
+    padding: 15px 26px; border-radius: 14px;
+    box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .meta a { color: var(--muted); }
+  .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .pill { font-size: 13px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+  /* Widget önizlemesi */
+  .stage { position: relative; display: grid; place-items: center; min-height: 320px; }
+  .vinyl {
+    position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--accent) 0 14%, #111 14.5% 16%, transparent 16.5%),
+      repeating-radial-gradient(circle, #1a1a1a 0 2px, #0c0c0c 2px 4px);
+    right: -10px; top: 0;
+    animation: spin 6s linear infinite;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+  .widget {
+    position: relative; z-index: 1; width: 330px; margin-right: 90px; margin-top: 90px;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line); border-radius: 22px; padding: 16px;
+    display: grid; grid-template-columns: 96px 1fr; gap: 14px;
+    box-shadow: 0 24px 60px -24px rgba(0,0,0,.45);
+  }
+  .art { width: 96px; height: 96px; border-radius: 12px; background: linear-gradient(135deg, #f7b267, #e8553d 55%, #6a2c70); }
+  .info { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .song { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .artist { font-size: 13px; color: var(--muted); }
+  .bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+  .bar span { display: block; height: 100%; width: 42%; background: var(--fg); border-radius: 4px; animation: prog 30s linear infinite; }
+  @keyframes prog { from { width: 20%; } to { width: 95%; } }
+  .controls { display: flex; gap: 18px; color: var(--fg); }
+  .controls svg { width: 18px; height: 18px; fill: currentColor; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; counter-reset: s; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 20px 64px; position: relative; counter-increment: s; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 20px; top: 18px;
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 15px;
+  }
+  .steps b { display: block; margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+  .note { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: var(--code); font-size: 14px; color: var(--muted); }
+  .note b { color: var(--fg); }
+
+  pre { background: var(--code); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 14px; margin: 12px 0 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 24px; }
+    .stage { min-height: 280px; }
+    .vinyl { width: 230px; height: 230px; right: 0; }
+    .widget { width: 100%; max-width: 330px; margin: 120px 0 0; }
+    .steps { grid-template-columns: 1fr; }
+    header nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="icon.png" alt="">Plak</a>
+    <nav>
+      <a href="#kurulum">Kurulum</a>
+      <a href="#sss">SSS</a>
+      <a href="https://github.com/sevdenurs/Plak">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Çalan şarkı,<br><em>masaüstünde.</em></h1>
+      <p class="lead">Spotify, Apple Music ya da YouTube Music'te ne çalıyorsa kapağıyla, ilerleme çubuğuyla ve kontrolleriyle macOS masaüstünde gösteren ücretsiz bir widget.</p>
+      <a class="btn" href="https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        Mac için indir
+      </a>
+      <div class="meta">macOS 14 Sonoma ve üstü · Ücretsiz · <a href="https://github.com/sevdenurs/Plak">Açık kaynak</a></div>
+      <div class="apps">
+        <span class="pill">Spotify</span>
+        <span class="pill">Apple Music</span>
+        <span class="pill">YouTube Music</span>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="vinyl"></div>
+      <div class="widget">
+        <div class="art"></div>
+        <div class="info">
+          <div>
+            <div class="song">Gece Yarısı Plağı</div>
+            <div class="artist">Plak Orkestrası</div>
+          </div>
+          <div>
+            <div class="bar"><span></span></div>
+            <div class="controls">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="kurulum">
+    <h2>Kurulum, 1 dakika</h2>
+    <ol class="steps">
+      <li><b>İndir ve aç</b><p>Yukarıdaki düğmeye bas. İnen <code>Plak.zip</code>'e çift tıkla, <code>Plak</code> uygulaması çıkar.</p></li>
+      <li><b>Uygulamalar'a sürükle</b><p><code>Plak</code>'ı Finder'daki <b>Uygulamalar</b> klasörüne sürükle ve çift tıklayıp aç.</p></li>
+      <li><b>İlk açılışta izin ver</b><p>macOS "doğrulanamadı" derse <b>Bitti</b>'ye bas. <b>Sistem Ayarları → Gizlilik ve Güvenlik</b>'in en altındaki <b>Yine de Aç</b>'a tıkla. Bunu sadece bir kez yaparsın.</p></li>
+      <li><b>Widget'ı ekle</b><p>Masaüstüne sağ tıkla → <b>Widget'ları Düzenle…</b> → aramaya <b>Plak</b> yaz → widget'ı masaüstüne sürükle.</p></li>
+    </ol>
+    <div class="note">
+      <b>Neden 3. adım var?</b> Plak, ücretli Apple geliştirici hesabıyla imzalanmadı. macOS bu yüzden ilk açılışta bir kez onay istiyor.
+      Emin olmak istersen indirdiğin dosyanın SHA-256 değerini <a href="https://github.com/sevdenurs/Plak/releases/latest">sürüm notlarındaki</a> değerle karşılaştır:
+      <pre><code>shasum -a 256 ~/Downloads/Plak.zip</code></pre>
+    </div>
+  </section>
+
+  <section id="sss">
+    <h2>Sık sorulanlar</h2>
+    <details>
+      <summary>"Plak, Spotify'ı kontrol etmek istiyor" diye soruyor</summary>
+      <p><b>İzin Ver</b>'e bas. Şarkı bilgisini okumak ve çal/duraklat yapabilmek için gerekiyor. Her müzik uygulaması için ayrı sorulur.</p>
+    </details>
+    <details>
+      <summary>YouTube Music nasıl bağlanır?</summary>
+      <p>YouTube Music'in resmi Mac uygulaması yok. Açık kaynak <a href="https://github.com/th-ch/youtube-music">th-ch/youtube-music</a> uygulamasını kur, <b>Plugins → API Server</b>'ı aç, Hostname'i <code>127.0.0.1</code> ve yetkilendirmeyi <b>Authorize at first request</b> yap. Sonra Plak menüsünden <b>Bağlan</b>'a bas. Ayrıntılar <a href="https://github.com/sevdenurs/Plak#youtube-music-kurulumu">README'de</a>.</p>
+    </details>
+    <details>
+      <summary>Verilerimi bir yere gönderiyor mu?</summary>
+      <p>Hayır. Analitik, çökme raporu ya da güncelleme denetimi yok. Sadece kapak resimlerini Spotify/YouTube sunucularından indirir. Ayrıntılar <a href="https://github.com/sevdenurs/Plak/blob/main/SECURITY.md">güvenlik sayfasında</a>.</p>
+    </details>
+    <details>
+      <summary>Kaynaktan derlemek istiyorum</summary>
+      <p>Xcode gerekir:</p>
+      <pre><code>git clone https://github.com/sevdenurs/Plak.git
+cd Plak
+./build.sh</code></pre>
+    </details>
+  </section>
+
+  <footer>
+    <span>Plak · MIT lisansı</span>
+    <a href="https://github.com/sevdenurs/Plak">github.com/sevdenurs/Plak</a>
+  </footer>
+</div>
+</body>
+</html>
