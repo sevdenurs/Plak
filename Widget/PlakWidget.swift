@@ -14,8 +14,8 @@ struct NowPlayingWidget: Widget {
         StaticConfiguration(kind: Shared.widgetKind, provider: NowPlayingProvider()) { entry in
             NowPlayingWidgetView(entry: entry)
         }
-        .configurationDisplayName("Şimdi Çalıyor")
-        .description("Spotify, Apple Music ya da YouTube Music'te çalan şarkı: kapak, çal/duraklat, ileri ve geri.")
+        .configurationDisplayName("Now Playing")
+        .description("The song playing in Spotify, Apple Music or YouTube Music, with artwork and play/pause, next and previous.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }
@@ -45,9 +45,9 @@ struct NowPlayingEntry: TimelineEntry {
     static var sample: NowPlayingEntry {
         var s = NowPlayingState()
         s.player = .playing
-        s.title = "Şarkı adı"
-        s.artist = "Sanatçı"
-        s.album = "Albüm"
+        s.title = String(localized: "Song title", comment: "Widget gallery preview")
+        s.artist = String(localized: "Artist", comment: "Widget gallery preview")
+        s.album = String(localized: "Album", comment: "Widget gallery preview")
         s.duration = 297
         s.position = 235
         s.helperRunning = true
@@ -301,9 +301,9 @@ private struct HelperOfflineView: View {
         VStack(spacing: 6) {
             Image(systemName: "music.note.list")
                 .font(.system(size: 26))
-            Text("Plak kapalı")
+            Text("Plak is closed")
                 .font(.system(size: 13, weight: .semibold))
-            Text("Açmak için tıkla")
+            Text("Click to open")
                 .font(.system(size: 11))
                 .foregroundStyle(.white.opacity(0.6))
         }

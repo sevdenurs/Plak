@@ -14,12 +14,13 @@ enum PlayerSource: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Bulunma ekiyle: "Spotify'da", "Apple Music'te"
-    var locative: String {
+    /// "Bir şarkı aç" ipucu. Türkçede uygulama adına gelen ek (Spotify'da / Apple Music'te) değiştiği için
+    /// her kaynak ayrı bir cümle olarak çevrilir.
+    var playSomethingPrompt: String {
         switch self {
-        case .spotify: return "Spotify'da"
-        case .appleMusic: return "Apple Music'te"
-        case .youtubeMusic: return "YouTube Music'te"
+        case .spotify: return String(localized: "Play a song in Spotify")
+        case .appleMusic: return String(localized: "Play a song in Apple Music")
+        case .youtubeMusic: return String(localized: "Play a song in YouTube Music")
         }
     }
 
@@ -73,19 +74,23 @@ struct NowPlayingState: Codable, Equatable {
     }
 
     // MARK: Ekranda görünen metinler (menü ve widget ortak)
+    // Çeviriler Shared/Localizable.xcstrings'te. Metinler gösterilirken çevrilir; böylece uygulama ve widget
+    // kendi dillerinde gösterir, durum dosyasına dil bilgisi girmez.
 
     var displayTitle: String {
         switch player {
-        case .notRunning: return "\(source?.displayName ?? "Müzik uygulaması") kapalı"
-        case .stopped: return "Şu an bir şey çalmıyor"
-        default: return title ?? "Bilinmeyen şarkı"
+        case .notRunning:
+            let name = source?.displayName ?? String(localized: "Music app")
+            return String(localized: "\(name) is closed")
+        case .stopped: return String(localized: "Nothing is playing")
+        default: return title ?? String(localized: "Unknown song")
         }
     }
 
     var displaySubtitle: String {
         switch player {
-        case .notRunning: return "Başlatmak için ▶︎'ye bas"
-        case .stopped: return source.map { "\($0.locative) bir şarkı aç" } ?? "Bir şarkı aç"
+        case .notRunning: return String(localized: "Press ▶︎ to start")
+        case .stopped: return source?.playSomethingPrompt ?? String(localized: "Play a song")
         default: return [artist, album].compactMap { $0 }.joined(separator: " – ")
         }
     }

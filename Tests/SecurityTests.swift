@@ -57,10 +57,19 @@ struct Harness {
         let decoded = try? JSONDecoder().decode(NowPlayingState.self, from: Data(old.utf8))
         check(decoded != nil && decoded?.source == nil, "source alanı olmayan eski dosya okunur")
         check(decoded?.displayTitle == "x", "başlık metni")
+
+        print("Ekran metinleri (run.sh Türkçe çeviriyle çalıştırır)")
         var stopped = NowPlayingState()
         stopped.player = .stopped
         stopped.source = .appleMusic
         check(stopped.displaySubtitle == "Apple Music'te bir şarkı aç", "Türkçe ek: \(stopped.displaySubtitle)")
+        stopped.source = .spotify
+        check(stopped.displaySubtitle == "Spotify'da bir şarkı aç", "Türkçe ek: \(stopped.displaySubtitle)")
+        var closed = NowPlayingState()
+        closed.source = .youtubeMusic
+        check(closed.displayTitle == "YouTube Music kapalı", "yer tutuculu çeviri: \(closed.displayTitle)")
+        closed.source = nil
+        check(closed.displayTitle == "Müzik uygulaması kapalı", "iç içe çeviri: \(closed.displayTitle)")
 
         print("YouTube Music (sahte th-ch sunucusu, port \(port))")
         UserDefaults.standard.set(port, forKey: "youtubeMusicPort")

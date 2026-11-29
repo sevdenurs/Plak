@@ -5,7 +5,7 @@ import Foundation
 // Ardından durum dosyası güncellenene kadar kısa bir süre bekleriz ki widget yeni hâliyle yenilensin.
 
 struct PlayPauseIntent: AppIntent {
-    static let title: LocalizedStringResource = "Çal / Duraklat"
+    static let title: LocalizedStringResource = "Play / Pause"
     static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult {
@@ -15,7 +15,7 @@ struct PlayPauseIntent: AppIntent {
 }
 
 struct NextTrackIntent: AppIntent {
-    static let title: LocalizedStringResource = "Sonraki Şarkı"
+    static let title: LocalizedStringResource = "Next Track"
     static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult {
@@ -25,7 +25,7 @@ struct NextTrackIntent: AppIntent {
 }
 
 struct PreviousTrackIntent: AppIntent {
-    static let title: LocalizedStringResource = "Önceki Şarkı"
+    static let title: LocalizedStringResource = "Previous Track"
     static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult {

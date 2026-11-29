@@ -19,6 +19,9 @@
 		5C0000000000000000000039 /* MusicSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001B /* MusicSources.swift */; };
 		5C000000000000000000003A /* YouTubeMusicSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001C /* YouTubeMusicSource.swift */; };
 		5C000000000000000000003B /* ArtworkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001D /* ArtworkStore.swift */; };
+		5C000000000000000000003C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001E /* Localizable.xcstrings */; };
+		5C000000000000000000003D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001E /* Localizable.xcstrings */; };
+		5C000000000000000000003E /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000001F /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +65,8 @@
 		5C000000000000000000001B /* MusicSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicSources.swift; sourceTree = "<group>"; };
 		5C000000000000000000001C /* YouTubeMusicSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeMusicSource.swift; sourceTree = "<group>"; };
 		5C000000000000000000001D /* ArtworkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkStore.swift; sourceTree = "<group>"; };
+		5C000000000000000000001E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		5C000000000000000000001F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +107,7 @@
 				5C000000000000000000001C /* YouTubeMusicSource.swift */,
 				5C000000000000000000001D /* ArtworkStore.swift */,
 				5C000000000000000000001A /* AppIcon.icns */,
+				5C000000000000000000001F /* InfoPlist.xcstrings */,
 				5C0000000000000000000013 /* Info.plist */,
 				5C0000000000000000000014 /* Plak.entitlements */,
 			);
@@ -123,6 +129,7 @@
 			isa = PBXGroup;
 			children = (
 				5C0000000000000000000019 /* NowPlayingState.swift */,
+				5C000000000000000000001E /* Localizable.xcstrings */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -195,11 +202,11 @@
 			};
 			buildConfigurationList = 5C0000000000000000000070 /* Build configuration list for PBXProject "Plak" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = tr;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				tr,
 				en,
+				tr,
 				Base,
 			);
 			mainGroup = 5C0000000000000000000002;
@@ -219,6 +226,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				5C0000000000000000000037 /* AppIcon.icns in Resources */,
+				5C000000000000000000003C /* Localizable.xcstrings in Resources */,
+				5C000000000000000000003E /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,6 +235,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5C000000000000000000003D /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

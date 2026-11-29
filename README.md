@@ -1,28 +1,32 @@
 # Plak
 
-Spotify, Apple Music ya da YouTube Music'te çalan şarkıyı macOS masaüstünde gösteren widget: kapak, şarkı/sanatçı, canlı ilerleme çubuğu, önceki / çal-duraklat / sonraki.
+**English** · [Türkçe](README.tr.md)
 
-> **English:** Plak (Turkish for "vinyl record") is a macOS desktop widget + menu bar helper that shows what's playing in Spotify, Apple Music or YouTube Music (via the open-source [th-ch/youtube-music](https://github.com/th-ch/youtube-music) desktop app), with artwork, live progress and playback controls. The UI is in Turkish. Build with `./build.sh` (Xcode required). See [SECURITY.md](SECURITY.md) for the security model.
+A free, open-source macOS desktop widget that shows what's playing in Spotify, Apple Music or YouTube Music: artwork, song and artist, a live progress bar, and previous / play-pause / next controls.
 
-Gereken: macOS 14 (Sonoma) veya üstü ve şunlardan en az biri:
+*Plak* is Turkish for "vinyl record". The app speaks English and Turkish.
 
-| Uygulama | Nasıl bağlanır | Ek kurulum |
+**[Website](https://sevdenurs.github.io/Plak/) · [Download](https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip)**
+
+Requires macOS 14 (Sonoma) or later and at least one of:
+
+| App | How Plak connects | Extra setup |
 |---|---|---|
-| **Spotify** (masaüstü) | AppleScript | Yok |
-| **Apple Music** (Müzik) | AppleScript | Yok |
-| **YouTube Music** | th-ch/youtube-music uygulamasının yerel API'si | [Aşağıda](#youtube-music-kurulumu) |
+| **Spotify** (desktop) | AppleScript | None |
+| **Apple Music** (Music) | AppleScript | None |
+| **YouTube Music** | Local API of the th-ch/youtube-music app | [See below](#youtube-music-setup) |
 
-Birden fazlası açıksa **o an çalan** gösterilir. Menüdeki **Kaynak** seçicisiyle tek bir uygulamaya sabitleyebilirsin.
+If more than one is open, Plak shows **whichever is playing**. You can pin it to a single app with the **Source** picker in the menu.
 
-## Kurulum
+## Install
 
-### Hazır sürümle (en kolayı)
+### Download (easiest)
 
-**[Plak.zip'i indir](https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip)**, aç ve `Plak`'ı **Uygulamalar** klasörüne sürükle. Adım adım anlatım sitede: https://sevdenurs.github.io/Plak/
+**[Download Plak.zip](https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip)**, unzip it and drag `Plak` into your **Applications** folder. There's a step-by-step guide on the website: https://sevdenurs.github.io/Plak/
 
-### Kaynaktan derleyerek
+### Build from source
 
-Xcode gerekir.
+Requires Xcode.
 
 ```bash
 git clone https://github.com/sevdenurs/Plak.git
@@ -30,76 +34,81 @@ cd Plak
 ./build.sh
 ```
 
-Uygulama derlenir, `~/Applications/Plak.app` olarak kurulur ve başlatılır. Menü çubuğunda ♪ simgesi çıkar.
+This builds the app, installs it as `~/Applications/Plak.app` and launches it. A ♪ icon appears in the menu bar.
 
-> Bakımcılar için: sürüm paketi `scripts/release.sh` ile üretilir (gereken hazırlık betiğin başında yazıyor).
+> For maintainers: release builds are made with `scripts/release.sh` (the setup it needs is described at the top of the script).
 
-### Sonra
+### Then
 
-- macOS "Plak, Spotify'ı (ya da Müzik'i) kontrol etmek istiyor" diye sorarsa **İzin Ver**. İzin her uygulama için ayrı ayrı sorulur.
-- Widget'ı eklemek için masaüstüne sağ tıkla → **Widget'ları Düzenle…** → aramaya **Plak** yaz → orta boy (ya da küçük) widget'ı masaüstüne sürükle.
+- If macOS asks whether Plak may control Spotify (or Music), click **Allow**. It asks separately for each app.
+- To add the widget, right-click the desktop → **Edit Widgets…** → search for **Plak** → drag the medium (or small) widget onto the desktop.
 
-## YouTube Music kurulumu
+## Language
 
-YouTube Music'in resmi Mac uygulaması yok. Plak, açık kaynak [YouTube Music masaüstü uygulamasının](https://github.com/th-ch/youtube-music) (th-ch) **API Server** eklentisiyle konuşur.
+Plak follows your Mac's language: Turkish if Turkish is your preferred language, English otherwise. To choose a language for Plak only: **System Settings → General → Language & Region → Applications → +** → Plak.
 
-1. [th-ch/youtube-music](https://github.com/th-ch/youtube-music/releases) uygulamasını kur ve aç.
-2. Uygulamanın menüsünde **Plugins (Eklentiler) → API Server [Beta]**'yı etkinleştir.
-3. **Önemli, güvenlik için:** Aynı alt menüde ayarları şöyle yap:
+Want Plak in your language? Translations live in [`Shared/Localizable.xcstrings`](Shared/Localizable.xcstrings) (app and widget) and [`App/InfoPlist.xcstrings`](App/InfoPlist.xcstrings) (permission prompt). Open them in Xcode, add your language, add its code to `LANGUAGES` in [`Tests/check_strings.py`](Tests/check_strings.py) and send a pull request. `./Tests/run.sh` checks that no translation is missing.
+
+## YouTube Music setup
+
+There's no official YouTube Music app for Mac. Plak talks to the **API Server** plugin of the open-source [YouTube Music desktop app](https://github.com/th-ch/youtube-music) (th-ch).
+
+1. Install and open [th-ch/youtube-music](https://github.com/th-ch/youtube-music/releases).
+2. In the app's menu, enable **Plugins → API Server [Beta]**.
+3. **Important, for security:** in the same submenu, set:
    - **Hostname** → `127.0.0.1`
-     Varsayılan değer `0.0.0.0`. Bu değerle API, aynı Wi-Fi'daki herkese açık olur. `127.0.0.1` sadece bu bilgisayardan erişime izin verir.
+     The default is `0.0.0.0`, which opens the API to everyone on the same Wi-Fi. `127.0.0.1` only allows access from this Mac.
    - **Authorization strategy** → **Authorize at first request**
-     **No authorization** seçme. O seçenekte bilgisayardaki herhangi bir uygulama, hatta tarayıcıda açtığın bir web sayfası bile YouTube Music'i kontrol edebilir.
-4. Plak menüsünde **YouTube Music: izin gerekiyor** satırının altındaki **Bağlan**'a bas.
-5. YouTube Music'te *"Allow plak (127.0.0.1) to access the API?"* penceresi açılır → **Allow**.
+     Don't choose **No authorization**. With it, any app on your Mac, even a web page open in your browser, can control YouTube Music.
+4. In Plak's menu, click **Connect** under **YouTube Music: permission needed**.
+5. YouTube Music asks *"Allow plak (127.0.0.1) to access the API?"* → **Allow**.
 
-Port varsayılan olarak `26538`. Değiştirdiysen Plak'a da bildir:
+The default port is `26538`. If you changed it, tell Plak:
 
 ```bash
 defaults write local.plak.app youtubeMusicPort -int 26539
 ```
 
-Bağlantıyı kaldırmak için menüden **Bağlantıyı kes**. Bu, Plak'taki erişim anahtarını siler. İzni YouTube Music tarafında da geri almak istersen, o uygulamanın ayar dosyasında (`~/Library/Application Support/YouTube Music/config.json`) API Server bölümündeki `authorizedClients` listesinden `plak`'ı sil.
+To disconnect, choose **Disconnect** in the menu. This deletes Plak's access token. To revoke access on the YouTube Music side too, remove `plak` from the `authorizedClients` list in the API Server section of that app's settings file (`~/Library/Application Support/YouTube Music/config.json`).
 
-## Nasıl çalışır
+## How it works
 
-- **Yardımcı uygulama** (`App/`): menü çubuğunda çalışır.
-  - Spotify ve Müzik'in yayınladığı "çalma durumu değişti" bildirimlerini dinler, şarkı bilgisini AppleScript ile okur.
-  - YouTube Music açıksa yerel API'yi (127.0.0.1) yoklar.
-  - Kapağı indirip küçültür ve hepsini `~/Library/Application Support/Plak/` klasörüne yazar. Sonra widget'ı yeniler.
-- **Widget** (`Widget/`): sandbox içinde çalışır ve sadece o klasörü okur. Düğmeler yardımcı uygulamaya Darwin bildirimi gönderir, müzik uygulamasını yardımcı uygulama kontrol eder.
-- Yardımcı uygulama kapalıysa widget "Plak kapalı – açmak için tıkla" gösterir. Menüdeki "Oturum açılışında başlat" açık olduğu sürece (varsayılan) bilgisayar açılınca kendiliğinden başlar.
+- **Helper app** (`App/`): runs in the menu bar.
+  - Listens for the "playback state changed" notifications that Spotify and Music post, and reads the track info with AppleScript.
+  - Polls the local API (127.0.0.1) while YouTube Music is open.
+  - Downloads and downsizes the artwork, writes everything to `~/Library/Application Support/Plak/`, then refreshes the widget.
+- **Widget** (`Widget/`): runs in a sandbox and only reads that folder. Its buttons send Darwin notifications to the helper app, which controls the music app.
+- If the helper isn't running, the widget shows "Plak is closed – Click to open". As long as **Launch at login** is on in the menu (the default), it starts by itself when you log in.
 
-Uygulamanın neye eriştiği, hangi ağ bağlantılarını yaptığı ve güvenlik önlemleri için bkz. [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md) for what the app accesses, which network connections it makes and how it protects you.
 
-## Geliştirme
+## Development
 
 ```bash
-./build.sh --no-install   # sadece derle (build/Release/Plak.app)
-./Tests/run.sh            # güvenlik ve YouTube Music entegrasyon testleri
+./build.sh --no-install   # build only (build/Release/Plak.app)
+./Tests/run.sh            # translation check, security and YouTube Music integration tests
 ```
 
-Testler uygulamayı başlatmaz ve müzik uygulamalarına dokunmaz. YouTube Music için 127.0.0.1'de sahte bir sunucu açarlar.
+The tests don't launch the app or touch your music apps. For YouTube Music they start a fake server on 127.0.0.1.
 
-## Bilinen notlar
+## Known issues
 
-- **Uygulama klasörünün adı ASCII olmalı** (`Plak.app`). Ş, Ç, Ü gibi harfler içeren bir adla (ör. `Şarkı.app`) macOS widget'ı açamıyor ve widget galeride çıkmıyor (Unicode NFC/NFD uyuşmazlığı).
-- İmza yerel (ad-hoc), geliştirici hesabı gerekmez. Bu yüzden macOS App Intents tarafında "teamId yok" uyarısı yazıyor. Widget düğmeleri henüz uçtan uca denenmedi. Çalışmazsa çözüm: düğmeleri bağlantı (URL) tıklamasıyla çalıştırmak ya da kendi Apple ID'nle imzalamak.
-- macOS, arka plandaki uygulamaların widget yenileme sıklığını sınırlayabilir. İlerleme çubuğu ve süreler her durumda canlı akar.
-- Apple Music'te kütüphanende olmayan (sadece akıştan çalınan) bazı şarkılarda Müzik uygulaması kapağı AppleScript'e vermiyor. O durumda kapak yerine nota simgesi çıkar.
-- Tarayıcıda (music.youtube.com) çalan YouTube Music desteklenmiyor. Bunun için tarayıcıda "Apple Events'ten JavaScript'e izin ver" ayarını açmak gerekirdi; bu ayar her uygulamanın açık tüm sekmelerinde (banka dahil) kod çalıştırabilmesi demek. Her uygulamayı görmek için gereken sistem servisi (MediaRemote) de macOS 15.4'ten beri üçüncü parti uygulamalara kapalı.
+- **The app bundle name must be ASCII** (`Plak.app`). With a name containing letters like Ş, Ç or Ü (e.g. `Şarkı.app`), macOS can't load the widget and it doesn't show up in the widget gallery (Unicode NFC/NFD mismatch).
+- macOS may limit how often background apps refresh widgets. The progress bar and times keep moving live either way.
+- For some Apple Music songs that aren't in your library (streamed only), the Music app doesn't hand the artwork to AppleScript. A note icon is shown instead.
+- YouTube Music playing in a browser (music.youtube.com) isn't supported. It would require turning on "Allow JavaScript from Apple Events" in the browser, which lets any app run code in all of your open tabs (your bank included). The system service needed to see every app (MediaRemote) has also been closed to third-party apps since macOS 15.4.
 
-## Kaldırma
+## Uninstall
 
-Menüden **Çık**, sonra:
+Choose **Quit** in the menu, then:
 
 ```bash
 rm -rf ~/Applications/Plak.app "$HOME/Library/Application Support/Plak"
-defaults delete local.plak.app   # tercihler ve YouTube Music erişim anahtarı
+defaults delete local.plak.app   # preferences and YouTube Music access token
 ```
 
-## Lisans
+## License
 
 [MIT](LICENSE)
 
-Spotify, Apple Music ve YouTube Music kendi sahiplerinin ticari markalarıdır. Bu proje bu şirketlerle bağlantılı değildir.
+Spotify, Apple Music and YouTube Music are trademarks of their respective owners. This project is not affiliated with them.

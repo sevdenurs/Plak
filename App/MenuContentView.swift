@@ -21,8 +21,8 @@ struct MenuContentView: View {
 
             Divider()
 
-            Picker("Kaynak", selection: $bridge.preferredSource) {
-                Text("Otomatik (çalan uygulama)").tag(PlayerSource?.none)
+            Picker("Source", selection: $bridge.preferredSource) {
+                Text("Automatic (whichever is playing)").tag(PlayerSource?.none)
                 Divider()
                 ForEach(PlayerSource.allCases) { source in
                     Text(source.displayName).tag(PlayerSource?.some(source))
@@ -37,19 +37,19 @@ struct MenuContentView: View {
 
             Divider()
 
-            Toggle("Oturum açılışında başlat", isOn: $launchAtLogin)
+            Toggle("Launch at login", isOn: $launchAtLogin)
                 .toggleStyle(.switch)
                 .controlSize(.small)
                 .onChange(of: launchAtLogin) { _, enabled in LoginItem.set(enabled) }
 
-            Text("Widget'ı eklemek için masaüstüne sağ tıkla → **Widget'ları Düzenle…** → **Plak**.")
+            Text("To add the widget, right-click the desktop → **Edit Widgets…** → **Plak**.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack {
                 Spacer()
-                Button("Çık") { NSApp.terminate(nil) }
+                Button("Quit") { NSApp.terminate(nil) }
                     .controlSize(.small)
             }
         }
@@ -62,25 +62,29 @@ struct MenuContentView: View {
 private struct AutomationWarning: View {
     let source: PlayerSource
 
-    /// Sistem Ayarları'ndaki adıyla, belirtme ekiyle
-    private var settingsName: String {
+    /// Sistem Ayarları'nda ne açılacağı. Uygulama adı Türkçede ek aldığı için (Spotify'ı, Müzik'i)
+    /// her kaynak ayrı bir cümle olarak çevrilir.
+    private var instructions: String {
         switch source {
-        case .spotify: return "Spotify'ı"
-        case .appleMusic: return "Müzik'i"
-        case .youtubeMusic: return "YouTube Music'i"
+        case .spotify:
+            return String(localized: "Go to System Settings → Privacy & Security → Automation → Plak and turn on Spotify.")
+        case .appleMusic:
+            return String(localized: "Go to System Settings → Privacy & Security → Automation → Plak and turn on Music.")
+        case .youtubeMusic:
+            return String(localized: "Go to System Settings → Privacy & Security → Automation → Plak and turn on YouTube Music.")
         }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label("\(source.displayName) kontrol izni yok", systemImage: "exclamationmark.triangle.fill")
+            Label("No permission to control \(source.displayName)", systemImage: "exclamationmark.triangle.fill")
                 .font(.callout.weight(.semibold))
                 .foregroundStyle(.orange)
-            Text("Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon → Plak altında \(settingsName) aç.")
+            Text(instructions)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Ayarları Aç") {
+            Button("Open Settings") {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") {
                     NSWorkspace.shared.open(url)
                 }
@@ -111,11 +115,14 @@ private struct YouTubeMusicSection: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             switch youtube.connection {
-            case .needsAuthorization, .denied:
-                Button(youtube.connection == .denied ? "Tekrar dene" : "Bağlan") { youtube.connect() }
+            case .needsAuthorization:
+                Button("Connect") { youtube.connect() }
+                    .controlSize(.small)
+            case .denied:
+                Button("Try Again") { youtube.connect() }
                     .controlSize(.small)
             case .connected:
-                Button("Bağlantıyı kes") { youtube.disconnect() }
+                Button("Disconnect") { youtube.disconnect() }
                     .controlSize(.small)
             default:
                 EmptyView()
@@ -125,12 +132,12 @@ private struct YouTubeMusicSection: View {
 
     private var statusText: String {
         switch youtube.connection {
-        case .idle: return "uygulama kapalı"
-        case .connected: return "bağlı"
-        case .serverUnavailable: return "API sunucusu kapalı"
-        case .needsAuthorization: return "izin gerekiyor"
-        case .authorizing: return "izin bekleniyor…"
-        case .denied: return "izin verilmedi"
+        case .idle: return String(localized: "app closed", comment: "YouTube Music connection status")
+        case .connected: return String(localized: "connected", comment: "YouTube Music connection status")
+        case .serverUnavailable: return String(localized: "API server off", comment: "YouTube Music connection status")
+        case .needsAuthorization: return String(localized: "permission needed", comment: "YouTube Music connection status")
+        case .authorizing: return String(localized: "waiting for permission…", comment: "YouTube Music connection status")
+        case .denied: return String(localized: "permission denied", comment: "YouTube Music connection status")
         }
     }
 
@@ -146,11 +153,11 @@ private struct YouTubeMusicSection: View {
     private var hint: String? {
         switch youtube.connection {
         case .serverUnavailable:
-            return "YouTube Music uygulamasında Eklentiler (Plugins) → API Server'ı aç. Ayrıntılar README'de."
+            return String(localized: "In the YouTube Music app, turn on Plugins → API Server. See the README for details.")
         case .needsAuthorization:
-            return "Bağlan'a basınca YouTube Music'te bir izin penceresi açılır."
+            return String(localized: "Clicking Connect opens a permission prompt in YouTube Music.")
         case .authorizing:
-            return "YouTube Music'te açılan pencerede izin ver."
+            return String(localized: "Click Allow in the prompt that opened in YouTube Music.")
         default:
             return nil
         }

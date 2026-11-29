@@ -16,10 +16,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
+echo "▸ Çeviriler denetleniyor…"
+python3 -I Tests/check_strings.py
+
 echo "▸ Testler derleniyor…"
 swiftc -parse-as-library -swift-version 5 -o "$WORK/plak-tests" \
     Tests/SecurityTests.swift Shared/NowPlayingState.swift \
     App/ArtworkStore.swift App/MusicSources.swift App/YouTubeMusicSource.swift
+# Ekran metinleri Türkçe çeviriyle denensin diye kataloğu test programının yanına derle (tr.lproj, en.lproj)
+xcrun xcstringstool compile Shared/Localizable.xcstrings --output-directory "$WORK" >/dev/null
 
 python3 -I Tests/fake_ytm.py "$PORT" &
 SERVER_PID=$!
@@ -29,4 +34,4 @@ for _ in $(seq 1 100); do
     sleep 0.1
 done
 
-"$WORK/plak-tests" "$PORT"
+"$WORK/plak-tests" "$PORT" -AppleLanguages "(tr)"

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>tr</string>
+	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>Plak</string>
 	<key>CFBundleExecutable</key>
@@ -40,7 +40,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Spotify ya da Müzik'te çalan şarkıyı göstermek ve çal/duraklat, ileri/geri yapmak için.</string>
+	<string>To show the song playing in Spotify or Music, and to play/pause and skip tracks.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<!-- Sadece yerel bağlantılar (YouTube Music API sunucusu: 127.0.0.1). İnternet trafiği yine https zorunlu. -->

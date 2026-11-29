@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plak — macOS müzik widget'ı</title>
+<meta name="description" content="Spotify, Apple Music ve YouTube Music'te çalan şarkıyı macOS masaüstünde gösteren ücretsiz, açık kaynak widget.">
+<meta name="theme-color" content="#F4ECDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<link rel="alternate" hreflang="en" href="https://sevdenurs.github.io/Plak/">
+<link rel="alternate" hreflang="tr" href="https://sevdenurs.github.io/Plak/tr/">
+<link rel="alternate" hreflang="x-default" href="https://sevdenurs.github.io/Plak/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="../icon.png" alt="">Plak</a>
+    <nav>
+      <a class="sec" href="#kurulum">Kurulum</a>
+      <a class="sec" href="#sss">SSS</a>
+      <a href="https://github.com/sevdenurs/Plak">GitHub</a>
+      <a class="lang" href="../" hreflang="en" lang="en" data-lang="en">English</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Çalan şarkı,<br><em>masaüstünde.</em></h1>
+      <p class="lead">Spotify, Apple Music ya da YouTube Music'te ne çalıyorsa kapağıyla, ilerleme çubuğuyla ve kontrolleriyle macOS masaüstünde gösteren ücretsiz bir widget.</p>
+      <a class="btn" href="https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        Mac için indir
+      </a>
+      <div class="meta">macOS 14 Sonoma ve üstü · Ücretsiz · <a href="https://github.com/sevdenurs/Plak">Açık kaynak</a></div>
+      <div class="apps">
+        <span class="pill">Spotify</span>
+        <span class="pill">Apple Music</span>
+        <span class="pill">YouTube Music</span>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="record">
+        <div class="disc"><div class="label"><span class="t">PLAK</span><span class="b">33⅓</span></div></div>
+        <div class="sheen"></div>
+        <svg class="arm" viewBox="0 0 100 100">
+          <path d="M97 2 L99 -6" stroke="var(--arm)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="99.5" cy="-8" r="3.2" fill="var(--arm)"/>
+          <path d="M97 2 L90 40 L77 57" fill="none" stroke="var(--arm)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="72" y="55" width="9" height="5.5" rx="1.2" fill="var(--arm)" transform="rotate(-38 76.5 57.75)"/>
+          <circle cx="97" cy="2" r="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+          <circle cx="97" cy="2" r="2.6" fill="var(--arm)"/>
+        </svg>
+      </div>
+      <div class="widget">
+        <div class="art"></div>
+        <div class="info">
+          <div>
+            <div class="song">Bak</div>
+            <div class="artist">Pilli Bebek</div>
+          </div>
+          <div>
+            <div class="bar"><span></span></div>
+            <div class="controls">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="kurulum">
+    <h2>Kurulum, 1 dakika</h2>
+    <ol class="steps">
+      <li><b>İndir ve aç</b><p>Yukarıdaki düğmeye bas. İnen <code>Plak.zip</code>'e çift tıkla, <code>Plak</code> uygulaması çıkar.</p></li>
+      <li><b>Uygulamalar'a sürükle</b><p><code>Plak</code>'ı Finder'daki <b>Uygulamalar</b> klasörüne sürükle ve çift tıklayıp aç.</p></li>
+      <li><b>İzin ver</b><p>macOS "internetten indirildi, açmak istiyor musun?" diye sorarsa <b>Aç</b>'a bas. Plak, Spotify'ı ya da Müzik'i kontrol etmek için izin isterse <b>İzin Ver</b>.</p></li>
+      <li><b>Widget'ı ekle</b><p>Masaüstüne sağ tıkla → <b>Widget'ları Düzenle…</b> → aramaya <b>Plak</b> yaz → widget'ı masaüstüne sürükle.</p></li>
+    </ol>
+    <div class="note">
+      <b>Açık kaynak.</b> Plak'ın bütün kodu <a href="https://github.com/sevdenurs/Plak">GitHub'da</a>. İstersen indirmek yerine proje linkinden kendin derleyip kurabilirsin (Xcode gerekir):
+      <pre><code>git clone https://github.com/sevdenurs/Plak.git
+cd Plak
+./build.sh</code></pre>
+    </div>
+  </section>
+
+  <section id="sss">
+    <h2>Sık sorulanlar</h2>
+    <details>
+      <summary>"Plak, Spotify'ı kontrol etmek istiyor" diye soruyor</summary>
+      <p><b>İzin Ver</b>'e bas. Şarkı bilgisini okumak ve çal/duraklat yapabilmek için gerekiyor. Her müzik uygulaması için ayrı sorulur.</p>
+    </details>
+    <details>
+      <summary>YouTube Music nasıl bağlanır?</summary>
+      <p>YouTube Music'in resmi Mac uygulaması yok. Açık kaynak <a href="https://github.com/th-ch/youtube-music">th-ch/youtube-music</a> uygulamasını kur, <b>Plugins → API Server</b>'ı aç, Hostname'i <code>127.0.0.1</code> ve yetkilendirmeyi <b>Authorize at first request</b> yap. Sonra Plak menüsünden <b>Bağlan</b>'a bas. Ayrıntılar <a href="https://github.com/sevdenurs/Plak/blob/main/README.tr.md#youtube-music-kurulumu">README'de</a>.</p>
+    </details>
+    <details>
+      <summary>Verilerimi bir yere gönderiyor mu?</summary>
+      <p>Hayır. Analitik, çökme raporu ya da güncelleme denetimi yok. Sadece kapak resimlerini Spotify/YouTube sunucularından indirir. Ayrıntılar <a href="https://github.com/sevdenurs/Plak/blob/main/SECURITY.tr.md">güvenlik sayfasında</a>.</p>
+    </details>
+    <details>
+      <summary>Hangi dilleri destekliyor?</summary>
+      <p>Türkçe ve İngilizce. Plak, Mac'inin diline uyar. Sadece Plak'ın dilini değiştirmek istersen: <b>Sistem Ayarları → Genel → Dil ve Bölge → Uygulamalar</b>. Kendi dilini eklemek istersen çeviriler <a href="https://github.com/sevdenurs/Plak/blob/main/README.tr.md#dil">GitHub'da</a>.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>Plak · MIT lisansı</span>
+    <a href="https://github.com/sevdenurs/Plak">github.com/sevdenurs/Plak</a>
+  </footer>
+</div>
+<script>
+  // Dili elle seçen bir daha otomatik yönlendirilmez
+  document.querySelectorAll("[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("plak-lang", a.dataset.lang); } catch (e) {} });
+  });
+</script>
+</body>
+</html>

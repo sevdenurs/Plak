@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSAppleEventsUsageDescription" : {
+      "comment" : "Shown when macOS asks permission to control Spotify / Music",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To show the song playing in Spotify or Music, and to play/pause and skip tracks."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotify ya da Müzik'te çalan şarkıyı göstermek ve çal/duraklat, ileri/geri yapmak için."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

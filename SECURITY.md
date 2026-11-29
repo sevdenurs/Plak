@@ -1,54 +1,54 @@
-# Güvenlik
+# Security
 
-## Açık bildirme
+**English** · [Türkçe](SECURITY.tr.md)
 
-Bir güvenlik açığı bulduysan lütfen herkese açık bir *issue* açma. Bunun yerine GitHub'da bu deponun **Security → Report a vulnerability** sayfasından gizli olarak bildir. Mümkünse açığı yeniden üretme adımlarını ve etkilenen sürümü yaz.
+## Reporting a vulnerability
 
-> **English:** Please do not open a public issue for security problems. Report them privately via **Security → Report a vulnerability** on this repository.
+If you find a security issue, please don't open a public issue. Report it privately via **Security → Report a vulnerability** on this repository instead. If you can, include steps to reproduce it and the affected version.
 
-Güvenlik düzeltmeleri her zaman en son sürüme yapılır.
+Security fixes always go into the latest release.
 
-## Uygulama neye erişir?
+## What does the app access?
 
-| Ne | Neden | Kapsam |
+| What | Why | Scope |
 |---|---|---|
-| **Otomasyon (Apple Events)**: Spotify, Müzik | Çalan şarkıyı okumak, çal/duraklat/ileri/geri | Sadece bu iki uygulama. Her biri için macOS ayrıca izin sorar. |
-| **Yerel ağ**: `127.0.0.1:26538` | YouTube Music (th-ch) API'si | Adres koda sabit, değiştirilemez. Sadece YouTube Music uygulaması açıkken istek atılır. Proxy kullanılmaz. |
-| **İnternet**: kapak resimleri | Spotify / YouTube kapaklarını indirmek | Sadece `https`. Sadece `scdn.co`, `spotifycdn.com`, `googleusercontent.com`, `ytimg.com`, `ggpht.com`. Çerez ve önbellek tutulmaz. |
-| **Dosya**: `~/Library/Application Support/Plak/` | Widget'la paylaşılan durum ve kapak | Klasör `0700` izniyle oluşturulur. Widget bu klasörü sadece okuyabilir. |
-| **Tercihler**: `local.plak.app` | Kaynak seçimi, YouTube Music erişim anahtarı | Widget erişemez. |
+| **Automation (Apple Events)**: Spotify, Music | Read the current track; play/pause/next/previous | Only these two apps. macOS asks for permission separately for each. |
+| **Local network**: `127.0.0.1:26538` | YouTube Music (th-ch) API | The address is hard-coded and can't be changed. Requests are only made while the YouTube Music app is open. No proxy is used. |
+| **Internet**: artwork | Download Spotify / YouTube artwork | `https` only. Only `scdn.co`, `spotifycdn.com`, `googleusercontent.com`, `ytimg.com`, `ggpht.com`. No cookies or cache are kept. |
+| **Files**: `~/Library/Application Support/Plak/` | State and artwork shared with the widget | The folder is created with `0700` permissions. The widget can only read it. |
+| **Preferences**: `local.plak.app` | Source choice, YouTube Music access token | Not accessible to the widget. |
 
-Uygulama başka hiçbir yere veri göndermez. Analitik, çökme raporu ya da güncelleme denetimi yoktur.
+The app sends data nowhere else. There's no analytics, crash reporting or update checking.
 
-## Alınan önlemler
+## Safeguards
 
-- **Hardened Runtime** açık. Release derlemesinde `get-task-allow` yok, bu yüzden başka bir süreç uygulamaya debugger bağlayıp kod enjekte edemez ve uygulamanın Otomasyon izinlerini devralamaz.
-- **Widget sandbox içinde.** Tek ayrıcalığı paylaşılan klasörü salt okunur görebilmek.
-- **AppleScript enjeksiyonu yok.** Betik metinleri koddaki sabitlerdir; müzik uygulamasından ya da dışarıdan gelen hiçbir veri betiğe eklenmez.
-- **Kapak indirme:**
-  - Sadece https ve izinli alan adları kabul edilir (`file:`, `data:` ve yerel adresler reddedilir).
-  - Yönlendirmeler de aynı kurallarla denetlenir.
-  - En fazla 10 MB indirilir.
-  - Sadece JPEG/PNG/WebP/HEIC çözülür ve en fazla 50 megapiksel kabul edilir (resim bombasına karşı). Resim 360 piksele küçültülüp yeniden JPEG olarak yazılır.
-- **Durum dosyası doğrulanır.** Widget kapak dosya adını sadece `artwork-XXXXXXXX.jpg` biçimindeyse kabul eder, klasör dışına çıkılamaz. Dosya boyutları sınırlıdır.
-- **Widget → uygulama komutları** (Darwin bildirimleri) sadece çal/duraklat/ileri/geri yapabilir ve hız sınırlıdır.
-- **URL şeması** (`plak://`) sadece iki zararsız komutu tanır: müzik uygulamasını öne getirmek ve yardımcıyı başlatmak. Geri kalan her şey yok sayılır.
+- **Hardened Runtime** is on. Release builds don't have `get-task-allow`, so another process can't attach a debugger to inject code and take over the app's Automation permissions.
+- **The widget is sandboxed.** Its only privilege is read-only access to the shared folder.
+- **No AppleScript injection.** Scripts are constants in the code; no data from the music app or anywhere else is ever inserted into a script.
+- **Artwork downloads:**
+  - Only https and allow-listed domains are accepted (`file:`, `data:` and local addresses are rejected).
+  - Redirects are checked against the same rules.
+  - At most 10 MB is downloaded.
+  - Only JPEG/PNG/WebP/HEIC are decoded, up to 50 megapixels (against image bombs). The image is scaled down to 360 pixels and written back out as JPEG.
+- **The state file is validated.** The widget only accepts artwork file names of the form `artwork-XXXXXXXX.jpg`, so paths can't leave the folder. File sizes are capped.
+- **Widget → app commands** (Darwin notifications) can only play/pause/next/previous and are rate-limited.
+- **The URL scheme** (`plak://`) recognizes only two harmless commands: bring the music app to the front and launch the helper. Everything else is ignored.
 - **YouTube Music:**
-  - Erişim anahtarı sadece kullanıcı "Bağlan"a basınca ve YouTube Music'te onay verince alınır.
-  - Anahtar biçimi doğrulanır, HTTP başlığına kontrolsüz veri yazılmaz.
-  - Cevaplar 1 MB ile sınırlıdır.
+  - The access token is only requested when the user clicks "Connect" and approves it in YouTube Music.
+  - The token format is validated; no unchecked data is written into HTTP headers.
+  - Responses are capped at 1 MB.
 
-## Bilinen sınırlar (tehdit modeli)
+## Known limits (threat model)
 
-Bunlar tasarım gereği ya da macOS'un sağladığı imkânlarla çözülemeyen konular:
+These are either by design or can't be solved with what macOS offers:
 
-- **Aynı kullanıcı hesabında çalışan kötü amaçlı bir uygulama** paylaşılan klasöre yazabilir. Böylece widget'ta sahte bir şarkı adı gösterebilir. Ayrıca Darwin bildirimi göndererek çal/duraklat/ileri/geri yapabilir. Bundan fazlasını yapamaz: widget sadece okur, uygulama sadece bu dört komutu tanır.
-- **YouTube Music erişim anahtarı** uygulama tercihlerinde düz metin olarak durur. Anahtar sadece YouTube Music'te çalmayı kontrol etmeye yarar. th-ch uygulaması da anahtarları imzaladığı gizli değeri kendi ayar dosyasında düz metin tutar, yani Anahtar Zinciri ek koruma sağlamazdı. Ad-hoc imzalı bir uygulamada Anahtar Zinciri her güncellemeden sonra parola da sorardı.
-- **th-ch API sunucusu varsayılan olarak `0.0.0.0` adresini dinler**, yani yerel ağa açıktır. Ayrıca her web sayfasının erişimine izin veren CORS başlıkları gönderir. README'deki kurulumda `Hostname = 127.0.0.1` ve `Authorize at first request` ayarları bu yüzden önemli. Bu, th-ch uygulamasının davranışıdır; Plak bunu değiştiremez.
+- **A malicious app running under the same user account** can write to the shared folder and so show a fake song title in the widget. It can also send Darwin notifications to play/pause/next/previous. It can't do more than that: the widget only reads, and the app only recognizes these four commands.
+- **The YouTube Music access token** is stored in plain text in the app's preferences. It can only be used to control playback in YouTube Music. The th-ch app itself keeps the secret it signs tokens with in plain text in its own settings file, so Keychain wouldn't add any protection. For copies built from source, Keychain would also ask for a password after every update.
+- **The th-ch API server listens on `0.0.0.0` by default**, so it's open to the local network. It also sends CORS headers that let any web page access it. That's why the `Hostname = 127.0.0.1` and `Authorize at first request` settings in the README matter. This is how the th-ch app behaves; Plak can't change it.
 
-## Yeni bir müzik kaynağı eklerken
+## Adding a new music source
 
-- Betik metinlerine dışarıdan gelen veri ekleme. Sabit metin kullan (`AppleScriptSource.send` bunun için `StaticString` alır).
-- Kapak adresleri için kaynağa özel, olabildiğince dar bir alan adı listesi ver ve `ArtworkStore.download` kullan.
-- Ağ bağlantısı gerekiyorsa sadece `https` ya da `127.0.0.1` kullan. Cevap boyutunu sınırla.
-- Açık olmayan uygulamaya AppleScript gönderme; AppleScript uygulamayı kendiliğinden başlatır.
+- Don't insert outside data into scripts. Use constant text (`AppleScriptSource.send` takes a `StaticString` for this reason).
+- Give a source-specific, as-narrow-as-possible list of domains for artwork URLs and use `ArtworkStore.download`.
+- If you need a network connection, use only `https` or `127.0.0.1`. Cap the response size.
+- Don't send AppleScript to an app that isn't running; AppleScript launches the app by itself.
