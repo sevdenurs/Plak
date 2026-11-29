@@ -5,31 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plak — macOS müzik widget'ı</title>
 <meta name="description" content="Spotify, Apple Music ve YouTube Music'te çalan şarkıyı macOS masaüstünde gösteren ücretsiz, açık kaynak widget.">
+<meta name="theme-color" content="#F4ECDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Renkler logodan: plak siyahı, etiket kırmızısı, krem (scripts/make_icon.swift ile aynı) */
   :root {
-    --bg: #f6f3ee;
-    --fg: #1b1a18;
-    --muted: #6b665e;
-    --card: #ffffff;
-    --line: #e6e0d6;
-    --accent: #e8553d;
-    --accent-fg: #ffffff;
-    --code: #efe9df;
+    --bg: #F4ECDF;
+    --surface: #FBF7F0;
+    --fg: #171513;
+    --muted: #6E655A;
+    --line: #E2D6C3;
+    --label: #D9432A;
+    --label-deep: #B8371F;
+    --label-fg: #FFF8EE;
+    --vinyl: #141211;
+    --cream: #F7F0E4;
+    --arm: #8C8278;
+    --code: #ECE2D2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #121110;
-      --fg: #f3efe8;
-      --muted: #a39d93;
-      --card: #1c1a18;
-      --line: #2e2b27;
-      --accent: #ff6a50;
-      --accent-fg: #1a0d09;
-      --code: #24211e;
+      --surface: #1B1917;
+      --fg: #F4ECDF;
+      --muted: #A89E90;
+      --line: #2C2824;
+      --label: #EC5537;
+      --label-deep: #C63F24;
+      --label-fg: #1A0B07;
+      --vinyl: #0A0908;
+      --arm: #C9C0B4;
+      --code: #24201C;
     }
   }
   * { box-sizing: border-box; }
@@ -42,91 +53,115 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .serif { font-family: Fraunces, Georgia, serif; font-optical-sizing: auto; }
 
   header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
-  .brand img { width: 32px; height: 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 24px/1 Fraunces, Georgia, serif; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
   header nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 18px; }
   header nav a:hover { color: var(--fg); }
 
-  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
-  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 800; }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 30em; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 80px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(40px, 6.4vw, 64px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; font-weight: 700; }
+  h1 em { font-style: italic; color: var(--label); }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 30px; max-width: 30em; }
 
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
-    background: var(--accent); color: var(--accent-fg);
+    background: var(--label); color: var(--label-fg);
     font-weight: 600; font-size: 17px; text-decoration: none;
-    padding: 15px 26px; border-radius: 14px;
-    box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
-    transition: transform .15s ease;
+    padding: 15px 26px; border-radius: 999px;
+    box-shadow: 0 10px 26px -10px var(--label-deep);
+    transition: transform .15s ease, background .15s ease;
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn svg { width: 20px; height: 20px; }  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .btn:hover { transform: translateY(-2px); background: var(--label-deep); }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
   .meta a { color: var(--muted); }
   .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
   .pill { font-size: 13px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 
-  /* Widget önizlemesi */
-  .stage { position: relative; display: grid; place-items: center; min-height: 320px; }
-  .vinyl {
-    position: absolute; width: 300px; height: 300px; border-radius: 50%;
-    background:
-      radial-gradient(circle, var(--accent) 0 14%, #111 14.5% 16%, transparent 16.5%),
-      repeating-radial-gradient(circle, #1a1a1a 0 2px, #0c0c0c 2px 4px);
-    right: -10px; top: 0;
-    animation: spin 6s linear infinite;
-    box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+  /* Pikap: dönen plak, sabit yansıma, kol */
+  .stage { position: relative; min-height: 400px; }
+  .record { position: absolute; width: 340px; aspect-ratio: 1; right: 10px; top: 0; }
+  .disc {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-radial-gradient(circle, #1b1917 0 1px, var(--vinyl) 1px 3px);
+    box-shadow: 0 34px 60px -28px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.07);
+    animation: spin 1.8s linear infinite; /* 33⅓ devir/dakika */
   }
+  .label {
+    position: absolute; inset: 32%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--label), var(--label-deep));
+    color: var(--cream); text-align: center;
+  }
+  .label::before { content: ""; position: absolute; inset: 11%; border-radius: 50%; border: 1px solid rgba(247,240,228,.5); }
+  .label::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 11%; height: 11%;
+    transform: translate(-50%, -50%); border-radius: 50%; background: var(--cream);
+  }
+  .label span { position: absolute; left: 0; right: 0; font-family: Fraunces, Georgia, serif; }
+  .label .t { top: 24%; font-size: 15px; font-weight: 700; letter-spacing: .22em; padding-left: .22em; }
+  .label .b { bottom: 25%; font-size: 10px; letter-spacing: .12em; opacity: .85; }
+  .sheen {
+    position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from 22deg, transparent 0deg, rgba(255,255,255,.14) 16deg, transparent 32deg 180deg, rgba(255,255,255,.14) 196deg, transparent 212deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 32.5%, #000 33%);
+            mask: radial-gradient(circle, transparent 0 32.5%, #000 33%);
+  }
+  .arm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+
   .widget {
-    position: relative; z-index: 1; width: 330px; margin-right: 90px; margin-top: 90px;
-    background: color-mix(in srgb, var(--card) 88%, transparent);
+    position: absolute; left: 0; bottom: 0; z-index: 1; width: 320px;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--line); border-radius: 22px; padding: 16px;
-    display: grid; grid-template-columns: 96px 1fr; gap: 14px;
+    display: grid; grid-template-columns: 92px 1fr; gap: 14px;
     box-shadow: 0 24px 60px -24px rgba(0,0,0,.45);
   }
-  .art { width: 96px; height: 96px; border-radius: 12px; background: linear-gradient(135deg, #f7b267, #e8553d 55%, #6a2c70); }
+  .art { width: 92px; height: 92px; border-radius: 12px; background: linear-gradient(140deg, #F2B880, var(--label) 55%, #4A1E14); }
   .info { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
   .song { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .artist { font-size: 13px; color: var(--muted); }
-  .bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
-  .bar span { display: block; height: 100%; width: 42%; background: var(--fg); border-radius: 4px; animation: prog 30s linear infinite; }
+  .bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 6px; }
+  .bar span { display: block; height: 100%; width: 42%; background: var(--label); border-radius: 4px; animation: prog 30s linear infinite; }
   @keyframes prog { from { width: 20%; } to { width: 95%; } }
   .controls { display: flex; gap: 18px; color: var(--fg); }
   .controls svg { width: 18px; height: 18px; fill: currentColor; }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 24px; }
+  section { padding: 60px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Fraunces, Georgia, serif; font-size: 32px; letter-spacing: -0.01em; margin: 0 0 26px; font-weight: 700; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; counter-reset: s; }
-  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 20px 64px; position: relative; counter-increment: s; }
+  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; counter-increment: s; }
   .steps li::before {
-    content: counter(s); position: absolute; left: 20px; top: 18px;
-    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 15px;
+    /* Numara rozeti de küçük bir plak */
+    content: counter(s); position: absolute; left: 18px; top: 17px;
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle, var(--label) 0 50%, #1b1917 51% 60%, var(--vinyl) 61% 70%, #1b1917 71% 80%, var(--vinyl) 81%);
+    color: #FFF8EE; font: 700 14px/1 Fraunces, Georgia, serif;
   }
-  .steps b { display: block; margin-bottom: 4px; }
+  .steps li > b { display: block; margin-bottom: 4px; }
   .steps p { margin: 0; color: var(--muted); font-size: 15px; }
-  .note { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: var(--code); font-size: 14px; color: var(--muted); }
+  .note { margin-top: 20px; padding: 18px 20px; border-radius: 18px; background: var(--code); font-size: 15px; color: var(--muted); }
   .note b { color: var(--fg); }
 
-  pre { background: var(--code); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 14px; margin: 12px 0 0; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 14px; margin: 12px 0 0; color: var(--fg); }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; margin-bottom: 12px; }
   summary { cursor: pointer; font-weight: 600; }
+  summary::marker { color: var(--label); }
   details p { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
 
   footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 24px; }
-    .stage { min-height: 280px; }
-    .vinyl { width: 230px; height: 230px; right: 0; }
-    .widget { width: 100%; max-width: 330px; margin: 120px 0 0; }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; gap: 28px; }
+    .stage { min-height: 380px; max-width: 420px; }
+    .record { width: 270px; right: 16px; }
+    .widget { width: calc(100% - 8px); max-width: 320px; }
     .steps { grid-template-columns: 1fr; }
     header nav a:not(:last-child) { display: none; }
   }
@@ -159,7 +194,18 @@
       </div>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="vinyl"></div>
+      <div class="record">
+        <div class="disc"><div class="label"><span class="t">PLAK</span><span class="b">33⅓</span></div></div>
+        <div class="sheen"></div>
+        <svg class="arm" viewBox="0 0 100 100">
+          <path d="M97 2 L99 -6" stroke="var(--arm)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="99.5" cy="-8" r="3.2" fill="var(--arm)"/>
+          <path d="M97 2 L90 40 L77 57" fill="none" stroke="var(--arm)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="72" y="55" width="9" height="5.5" rx="1.2" fill="var(--arm)" transform="rotate(-38 76.5 57.75)"/>
+          <circle cx="97" cy="2" r="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+          <circle cx="97" cy="2" r="2.6" fill="var(--arm)"/>
+        </svg>
+      </div>
       <div class="widget">
         <div class="art"></div>
         <div class="info">
@@ -189,9 +235,10 @@
       <li><b>Widget'ı ekle</b><p>Masaüstüne sağ tıkla → <b>Widget'ları Düzenle…</b> → aramaya <b>Plak</b> yaz → widget'ı masaüstüne sürükle.</p></li>
     </ol>
     <div class="note">
-      <b>Güvenli mi?</b> Plak, Apple Developer ID ile imzalı ve Apple tarafından taranıp onaylandı (notarized). Kaynak kodu <a href="https://github.com/sevdenurs/Plak">GitHub'da</a> açık.
-      İstersen indirdiğin dosyanın SHA-256 değerini <a href="https://github.com/sevdenurs/Plak/releases/latest">sürüm notlarındaki</a> değerle karşılaştır:
-      <pre><code>shasum -a 256 ~/Downloads/Plak.zip</code></pre>
+      <b>Açık kaynak.</b> Plak'ın bütün kodu <a href="https://github.com/sevdenurs/Plak">GitHub'da</a>. İstersen indirmek yerine proje linkinden kendin derleyip kurabilirsin (Xcode gerekir):
+      <pre><code>git clone https://github.com/sevdenurs/Plak.git
+cd Plak
+./build.sh</code></pre>
     </div>
   </section>
 
@@ -208,13 +255,6 @@
     <details>
       <summary>Verilerimi bir yere gönderiyor mu?</summary>
       <p>Hayır. Analitik, çökme raporu ya da güncelleme denetimi yok. Sadece kapak resimlerini Spotify/YouTube sunucularından indirir. Ayrıntılar <a href="https://github.com/sevdenurs/Plak/blob/main/SECURITY.md">güvenlik sayfasında</a>.</p>
-    </details>
-    <details>
-      <summary>Kaynaktan derlemek istiyorum</summary>
-      <p>Xcode gerekir:</p>
-      <pre><code>git clone https://github.com/sevdenurs/Plak.git
-cd Plak
-./build.sh</code></pre>
     </details>
   </section>
 

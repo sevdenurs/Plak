@@ -20,12 +20,6 @@ Birden fazlası açıksa **o an çalan** gösterilir. Menüdeki **Kaynak** seçi
 
 **[Plak.zip'i indir](https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip)**, aç ve `Plak`'ı **Uygulamalar** klasörüne sürükle. Adım adım anlatım sitede: https://sevdenurs.github.io/Plak/
 
-Uygulama Apple Developer ID ile imzalı ve Apple'ın noter onayından (notarization) geçmiş, macOS açarken engellemez. İstersen indirdiğin dosyanın SHA-256 değerini [sürüm notlarındaki](../../releases/latest) değerle karşılaştır:
-
-```bash
-shasum -a 256 ~/Downloads/Plak.zip
-```
-
 ### Kaynaktan derleyerek
 
 Xcode gerekir.
@@ -36,9 +30,9 @@ cd Plak
 ./build.sh
 ```
 
-Uygulama derlenir, `~/Applications/Plak.app` olarak kurulur ve başlatılır. Menü çubuğunda ♪ simgesi çıkar. Kaynaktan derlenen sürüm ad-hoc imzalıdır; kendi bilgisayarında derlediğin için macOS engellemez.
+Uygulama derlenir, `~/Applications/Plak.app` olarak kurulur ve başlatılır. Menü çubuğunda ♪ simgesi çıkar.
 
-> Bakımcılar için: imzalı ve noter onaylı sürüm paketi `scripts/release.sh` ile üretilir (gereken hazırlık betiğin başında yazıyor).
+> Bakımcılar için: sürüm paketi `scripts/release.sh` ile üretilir (gereken hazırlık betiğin başında yazıyor).
 
 ### Sonra
 

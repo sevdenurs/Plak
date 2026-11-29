@@ -22,7 +22,6 @@ Uygulama başka hiçbir yere veri göndermez. Analitik, çökme raporu ya da gü
 
 ## Alınan önlemler
 
-- **Hazır sürüm Developer ID ile imzalı ve Apple'ın noter onayından (notarization) geçmiş.** macOS açılışta imzayı doğrular; dosya sonradan değiştirilmişse uygulama açılmaz. Kaynaktan derlenen sürüm ad-hoc imzalıdır.
 - **Hardened Runtime** açık. Release derlemesinde `get-task-allow` yok, bu yüzden başka bir süreç uygulamaya debugger bağlayıp kod enjekte edemez ve uygulamanın Otomasyon izinlerini devralamaz.
 - **Widget sandbox içinde.** Tek ayrıcalığı paylaşılan klasörü salt okunur görebilmek.
 - **AppleScript enjeksiyonu yok.** Betik metinleri koddaki sabitlerdir; müzik uygulamasından ya da dışarıdan gelen hiçbir veri betiğe eklenmez.
