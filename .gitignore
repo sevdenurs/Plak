@@ -43,3 +43,6 @@ notarytool*.json
 
 # Günlükler
 *.log
+
+# Dağıtım paketi (scripts/release.sh)
+dist/

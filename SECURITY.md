@@ -22,6 +22,7 @@ Uygulama başka hiçbir yere veri göndermez. Analitik, çökme raporu ya da gü
 
 ## Alınan önlemler
 
+- **Hazır sürüm Developer ID ile imzalı ve Apple'ın noter onayından (notarization) geçmiş.** macOS açılışta imzayı doğrular; dosya sonradan değiştirilmişse uygulama açılmaz. Kaynaktan derlenen sürüm ad-hoc imzalıdır.
 - **Hardened Runtime** açık. Release derlemesinde `get-task-allow` yok, bu yüzden başka bir süreç uygulamaya debugger bağlayıp kod enjekte edemez ve uygulamanın Otomasyon izinlerini devralamaz.
 - **Widget sandbox içinde.** Tek ayrıcalığı paylaşılan klasörü salt okunur görebilmek.
 - **AppleScript enjeksiyonu yok.** Betik metinleri koddaki sabitlerdir; müzik uygulamasından ya da dışarıdan gelen hiçbir veri betiğe eklenmez.
@@ -45,7 +46,6 @@ Bunlar tasarım gereği ya da macOS'un sağladığı imkânlarla çözülemeyen 
 - **Aynı kullanıcı hesabında çalışan kötü amaçlı bir uygulama** paylaşılan klasöre yazabilir. Böylece widget'ta sahte bir şarkı adı gösterebilir. Ayrıca Darwin bildirimi göndererek çal/duraklat/ileri/geri yapabilir. Bundan fazlasını yapamaz: widget sadece okur, uygulama sadece bu dört komutu tanır.
 - **YouTube Music erişim anahtarı** uygulama tercihlerinde düz metin olarak durur. Anahtar sadece YouTube Music'te çalmayı kontrol etmeye yarar. th-ch uygulaması da anahtarları imzaladığı gizli değeri kendi ayar dosyasında düz metin tutar, yani Anahtar Zinciri ek koruma sağlamazdı. Ad-hoc imzalı bir uygulamada Anahtar Zinciri her güncellemeden sonra parola da sorardı.
 - **th-ch API sunucusu varsayılan olarak `0.0.0.0` adresini dinler**, yani yerel ağa açıktır. Ayrıca her web sayfasının erişimine izin veren CORS başlıkları gönderir. README'deki kurulumda `Hostname = 127.0.0.1` ve `Authorize at first request` ayarları bu yüzden önemli. Bu, th-ch uygulamasının davranışıdır; Plak bunu değiştiremez.
-- **Uygulama Apple Developer ID ile imzalı ve noter onaylı (notarized) değil.** Hazır sürüm kullanıyorsan SHA-256 değerini kontrol et ya da kaynaktan derle.
 
 ## Yeni bir müzik kaynağı eklerken
 

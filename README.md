@@ -16,7 +16,17 @@ Birden fazlası açıksa **o an çalan** gösterilir. Menüdeki **Kaynak** seçi
 
 ## Kurulum
 
-### Kaynaktan derleyerek (önerilen)
+### Hazır sürümle (en kolayı)
+
+**[Plak.zip'i indir](https://github.com/sevdenurs/Plak/releases/latest/download/Plak.zip)**, aç ve `Plak`'ı **Uygulamalar** klasörüne sürükle. Adım adım anlatım sitede: https://sevdenurs.github.io/Plak/
+
+Uygulama Apple Developer ID ile imzalı ve Apple'ın noter onayından (notarization) geçmiş, macOS açarken engellemez. İstersen indirdiğin dosyanın SHA-256 değerini [sürüm notlarındaki](../../releases/latest) değerle karşılaştır:
+
+```bash
+shasum -a 256 ~/Downloads/Plak.zip
+```
+
+### Kaynaktan derleyerek
 
 Xcode gerekir.
 
@@ -26,23 +36,9 @@ cd Plak
 ./build.sh
 ```
 
-Uygulama derlenir, `~/Applications/Plak.app` olarak kurulur ve başlatılır. Menü çubuğunda ♪ simgesi çıkar.
+Uygulama derlenir, `~/Applications/Plak.app` olarak kurulur ve başlatılır. Menü çubuğunda ♪ simgesi çıkar. Kaynaktan derlenen sürüm ad-hoc imzalıdır; kendi bilgisayarında derlediğin için macOS engellemez.
 
-### Hazır sürümle
-
-[Releases](../../releases) sayfasında hazır bir sürüm varsa indirip `~/Applications` klasörüne koyabilirsin. Uygulama Apple geliştirici hesabıyla imzalanmadığı (ad-hoc imzalı) için macOS ilk açılışta engeller. Önce indirdiğin dosyanın sürüm notlarındaki SHA-256 değeriyle aynı olduğunu kontrol et:
-
-```bash
-shasum -a 256 Plak.zip
-```
-
-Ancak eşleşiyorsa karantinayı kaldır:
-
-```bash
-xattr -dr com.apple.quarantine ~/Applications/Plak.app
-```
-
-> Bu komut macOS'un bu uygulama için yaptığı Gatekeeper kontrolünü atlar. Sadece kaynağına güvendiğin dosyalarda kullan. Emin değilsen kaynaktan derle.
+> Bakımcılar için: imzalı ve noter onaylı sürüm paketi `scripts/release.sh` ile üretilir (gereken hazırlık betiğin başında yazıyor).
 
 ### Sonra
 

@@ -64,9 +64,7 @@
     transition: transform .15s ease;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn svg { width: 20px; height: 20px; }
-  .btn-sm { font-size: 14px; padding: 9px 14px; border-radius: 10px; margin-top: 12px; box-shadow: none; }
-  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .btn svg { width: 20px; height: 20px; }  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
   .meta a { color: var(--muted); }
   .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
   .pill { font-size: 13px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
@@ -187,13 +185,12 @@
     <ol class="steps">
       <li><b>İndir ve aç</b><p>Yukarıdaki düğmeye bas. İnen <code>Plak.zip</code>'e çift tıkla, <code>Plak</code> uygulaması çıkar.</p></li>
       <li><b>Uygulamalar'a sürükle</b><p><code>Plak</code>'ı Finder'daki <b>Uygulamalar</b> klasörüne sürükle ve çift tıklayıp aç.</p></li>
-      <li><b>"Plak Açılmadı" uyarısı çıkarsa</b><p>Normal, korkma. <b>Bitti</b>'ye bas (Çöp Sepeti'ne değil). Sonra aşağıdaki butona bas, açılan sayfanın altındaki <b>Yine de Aç</b>'a tıkla ve parolanı gir. Bunu sadece bir kez yaparsın.</p>
-        <a class="btn btn-sm" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">Gizlilik ve Güvenlik'i aç</a></li>
+      <li><b>İzin ver</b><p>macOS "internetten indirildi, açmak istiyor musun?" diye sorarsa <b>Aç</b>'a bas. Plak, Spotify'ı ya da Müzik'i kontrol etmek için izin isterse <b>İzin Ver</b>.</p></li>
       <li><b>Widget'ı ekle</b><p>Masaüstüne sağ tıkla → <b>Widget'ları Düzenle…</b> → aramaya <b>Plak</b> yaz → widget'ı masaüstüne sürükle.</p></li>
     </ol>
     <div class="note">
-      <b>Bu uyarı neden çıkıyor?</b> Plak ücretsiz ve açık kaynak, ücretli Apple geliştirici hesabıyla imzalanmadı. macOS imzasız her uygulamada bu uyarıyı gösterir ve ilk açılışta bir kez onay ister.
-      Emin olmak istersen indirdiğin dosyanın SHA-256 değerini <a href="https://github.com/sevdenurs/Plak/releases/latest">sürüm notlarındaki</a> değerle karşılaştır:
+      <b>Güvenli mi?</b> Plak, Apple Developer ID ile imzalı ve Apple tarafından taranıp onaylandı (notarized). Kaynak kodu <a href="https://github.com/sevdenurs/Plak">GitHub'da</a> açık.
+      İstersen indirdiğin dosyanın SHA-256 değerini <a href="https://github.com/sevdenurs/Plak/releases/latest">sürüm notlarındaki</a> değerle karşılaştır:
       <pre><code>shasum -a 256 ~/Downloads/Plak.zip</code></pre>
     </div>
   </section>
